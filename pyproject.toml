@@ -1,0 +1,18 @@
+[tool.poetry]
+name = "rag-multimodal-ingestion"
+version = "0.1.0"
+description = "RAG Multimodal Data Ingestion with Hatchet"
+authors = ["Your Name <your.email@example.com>"]
+packages = [{include = "src"}]  # ← Agregar esta línea
+
+[tool.poetry.dependencies]
+python = "^3.10"
+hatchet-sdk = "^1.17.0"
+fastapi = "^0.104.0"
+uvicorn = {extras = ["standard"], version = "^0.24.0"}
+python-multipart = "^0.0.6"
+aiofiles = "^23.2.0"
+
+[tool.poetry.scripts]
+api = "src.main:main"
+worker = "src.worker:main"
