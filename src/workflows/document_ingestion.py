@@ -17,7 +17,26 @@ def process_document(input: DocumentInput, ctx: Context) -> dict:
 # Task para eventos (siguiendo el patrón del repo ejemplo)
 @hatchet.task(name="process-async-document")
 def process_async_document(input: EmptyModel, ctx: Context) -> dict:
-    data = ctx.workflow_input()
+    data = ctx.workflow_input
+    document_id = data.get('document_id')
+    file_path = data.get('file_path')
+    file_type = data.get('file_type')
+
+    print(f"[ASYNC] Processing document: {document_id}")
+    print(f"[ASYNC] File: {file_path}, Type: {file_type}")
+
+    return {
+        "document_id": document_id,
+        "status": "async_processed",
+        "message": "Document processed asynchronously"
+    }
+
+# Workflow para manejar el evento "document:uploaded"
+document_workflow = hatchet.workflow(name="document-workflow", on_events=["document:uploaded"])
+
+@document_workflow.task()
+def process_uploaded_document(input: EmptyModel, ctx: Context) -> dict:
+    data = ctx.workflow_input
     document_id = data.get('document_id')
     file_path = data.get('file_path')
     file_type = data.get('file_type')
